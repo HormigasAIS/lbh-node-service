@@ -1,56 +1,24 @@
-# 🐜 HormigasAIS — Commercial Layer: Sovereign Edge Ecosystem
+# HormigasAIS — Componentes comerciales relacionados
 
-## Executive Overview
-HormigasAIS is a **sovereign edge-computing ecosystem** that transforms distributed nodes into **commercial-grade services**. By leveraging the proprietary **LBH Protocol**, we decouple the infrastructure layer from the application layer, enabling high-margin, decentralized digital products.
+## Resumen
+HormigasAIS es un proyecto de infraestructura de computación en el borde (edge computing) que explora la coordinación de nodos mediante el protocolo LBH. Este documento describe los componentes del ecosistema que tienen, o podrían tener, un modelo de uso comercial. Ningún dato de rendimiento, costo o disponibilidad aquí descrito ha sido validado por un tercero independiente.
 
----
+## Principios de la capa de infraestructura
+* Los nodos operan sin depender de proveedores de nube centralizados.
+* Los datos se procesan localmente en el borde (Android/Termux).
+* La resiliencia de los clústeres A16/A20 no ha sido medida mediante pruebas de carga o disponibilidad reproducibles; cualquier afirmación de alta disponibilidad debe entenderse como objetivo de diseño, no como métrica medida.
 
-## 🧬 Core Value Proposition
-* **Zero Cloud Dependency:** Full immunity to centralized provider outages or pricing shifts.
-* **Sovereign Data Ownership:** Data is processed and validated at the edge (Android/Termux).
-* **Autonomous Resilience:** Self-healing node clusters (A16/A20) ensuring 24/7 uptime.
-* **Modular Deployment:** Rapid scaling of specialized commercial micro-services.
+## Componentes con modelo de uso comercial
 
-> *"Infrastructure that scales as a product."*
+### LBH Image Validator
+* **Categoría:** certificación de activos digitales (PNG/JPG).
+* **Repositorio:** [github.com/HormigasAIS/lbh-image-validator](https://github.com/HormigasAIS/lbh-image-validator)
+* **Arquitectura declarada:** el Nodo A16 actúa como punto de registro; interfaz REST en el puerto 9100 (uso local/experimental, no verificado como expuesto públicamente).
+* **Estado:** en desarrollo (v0.1). Disponibilidad y funcionamiento en producción no verificados externamente.
+* **Modelo de uso:** en definición. Cualquier esquema de licenciamiento (individual o por volumen) debe consultarse directamente con el proyecto antes de asumir su existencia.
 
----
+## Comparaciones de costo
+No se incluyen comparaciones de costo frente a proveedores de nube u otros sistemas sin una metodología pública y reproducible que las respalde. Cualquier cifra de este tipo publicada anteriormente en este documento debe considerarse retirada hasta contar con esa metodología.
 
-## 🚀 Active Commercial Modules
-
-### 1. LBH Image Validator
-**Category:** Intellectual Property (IP) & Digital Asset Certification  
-**Function:** Cryptographic sealing and integrity validation for visual assets (PNG/JPG).
-
-**Technical Architecture:**
-* **Registration Authority (RA):** Node A16 (San Miguel, SV).
-* **Validation Interface:** Live REST API via **Port 9100**.
-* **Edge Processing:** Zero-latency certification without external server calls.
-
-**Status:** Production v0.1 (Public)  
-**Monetization Model:** * **Freemium:** Individual asset validation.
-* **Enterprise:** High-volume batch processing + Sovereign API SLA.
-
----
-
-## 🧠 Strategic Positioning: The "Moat"
-HormigasAIS separates the stack to maximize valuation:
-1. **Infrastructure Layer (IaaS):** Node orchestration and LBH binary protocol.
-2. **Application Layer (SaaS):** Deployable, revenue-generating commercial modules.
-
-**Competitive Advantages:**
-* **Horizontal Scalability:** Add nodes (mobile devices) to increase network throughput.
-* **Cost Efficiency:** ~40% reduction in OPEX compared to traditional AWS/Azure stacks.
-* **Market Fit:** Designed for digital sovereignty and high-security IP environments.
-
----
-
-## 🌐 Vision & Roadmap
-HormigasAIS is evolving into a **Distributed Commercial Network**, where:
-* Every node acts as a micro-host for monetizable services.
-* Every transaction is cryptographically secured by the LBH protocol.
-* Every participant maintains full sovereignty over their hardware and data.
-
----
-
-## 🐜 Closing Statement
-HormigasAIS is a **self-sustaining digital colony** where infrastructure, intelligence, and commerce converge at the edge. We are not just building software; we are building the future of sovereign digital trade.
+## Visión
+El proyecto explora la posibilidad de que los nodos de la red alojen servicios adicionales en el futuro. Esto es una dirección de exploración, no un compromiso de producto ni una hoja de ruta comprometida.

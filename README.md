@@ -21,7 +21,7 @@ El manifiesto tecnico completo y las especificaciones v2.0-dev:
 
 ```
 Total feromonas: Consultar via LBH API / DB local
-Nodos activos:   9
+Nodos activos:   Consultar via LBH API / DB local
 Nodo master:     A16 - 192.168.1.x - LBH-DDCD
 Nodo sensor:     A20 - 192.168.1.x - AirCity
 Platform:        Android ARM64 / Termux
@@ -49,15 +49,12 @@ y la integridad del borde (Edge Computing).<br>
 > Sin servidores externos. Sin nube. Soberania total.
 
 *HormigasAIS - La colonia es soberana*
-## 🐜 ECOSISTEMA COMERCIAL HORMIGASAIS (MÓDULOS ACTIVOS)
+## Componentes relacionados
 
-La infraestructura soberana del Nodo A16 soporta actualmente las siguientes verticales de negocio, integradas mediante el protocolo LBH:
+Este ecosistema incluye otros repositorios en distintos estados de desarrollo. Se listan aquí solo los públicos y verificables; el estado operativo, disponibilidad y modelo de licenciamiento no han sido auditados por un tercero independiente.
 
-### 1. Módulo de Propiedad Intelectual: [LBH-Image-Validator](https://github.com/HormigasAIS/lbh-image-validator)
-* **Función:** Certificación y sellado criptográfico de activos visuales (PNG/JPG).
-* **Validación:** El Nodo A16 actúa como Autoridad de Registro (AR) mediante el puerto **9100**.
-* **Estado:** Producción v0.1 (Público).
-* **Modelo:** Licencias Freemium/Enterprise integradas en el borde.
-
----
-> **Nota de Valuación:** La integración de estos módulos eleva la resiliencia del ecosistema al desacoplar la infraestructura (IaaS) del producto final (SaaS), permitiendo escalabilidad horizontal sin dependencia de nubes centralizadas.
+### LBH-Image-Validator
+* **Repositorio:** [github.com/HormigasAIS/lbh-image-validator](https://github.com/HormigasAIS/lbh-image-validator)
+* **Descripción declarada:** sellado criptográfico de activos visuales (PNG/JPG) usando el wire format LBH.
+* **Estado:** en desarrollo. Disponibilidad y funcionamiento en producción no verificados externamente.
+* **Modelo de licenciamiento:** no definido públicamente; consultar directamente con el proyecto.
