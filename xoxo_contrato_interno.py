@@ -8,11 +8,12 @@ CLHQ / HormigasAIS 2026
 """
 
 import hashlib, hmac, json, os, time, sqlite3, math
+from lbh_clave import cargar_clave
 
 BASE_DIR    = os.path.expanduser("~/hormigasais-lab/LBH-Net")
 ESPEJO_DB   = os.path.expanduser("~/hormigasais-lab/lbh-image-validator/dht_espejo.db")
 CONTRATO_DB = os.path.expanduser("~/hormigasais-lab/lbh-node-service/contratos_colonia.db")
-SECRET_KEY  = "hormigasais-soberano-2026"
+SECRET_KEY = cargar_clave()
 
 # ─────────────────────────────────────────
 # CONTRATO EXTERNO — fuente
