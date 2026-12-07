@@ -135,7 +135,7 @@ func firmarLBH(action, asset, estado, hashImg, tipo string) string {
 
 func verificarFirmaRequest(req ValidateRequest) bool {
 	if req.Sig == "" {
-		return true
+		return false
 	}
 	payload := strings.Join([]string{req.URL, req.Nodo, req.Type}, "|")
 	mac := hmac.New(sha256.New, []byte(secretKey))
