@@ -38,11 +38,39 @@ func cargarClaveColonia() string {
 	return clave
 } 
 
+func clavesHMACActivas() []string {
+    var claves []string
+    seen := map[string]struct{}{}
+    add := func(k string) {
+        k = strings.TrimSpace(k)
+        if k == "" {
+            return
+        }
+        if _, ok := seen[k]; !ok {
+            seen[k] = struct{}{}
+            claves = append(claves, k)
+        }
+    }
+    add(os.Getenv("LBH_HMAC_KEY"))
+    add(os.Getenv("LBH_TG_HMAC_KEY"))
+    add(cargarClaveColonia())
+    return claves
+}
+
 func validarFirma(mensaje, firmaHex string) bool {
-    h := hmac.New(sha256.New, []byte(cargarClaveColonia()))
-    h.Write([]byte(mensaje))
-    expectedFirma := hex.EncodeToString(h.Sum(nil))
-    return hmac.Equal([]byte(expectedFirma), []byte(strings.TrimPrefix(firmaHex, "SIG:")))
+    firmaLimpia := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(firmaHex), "SIG:"))
+    if firmaLimpia == "" {
+        return false
+    }
+    for _, clave := range clavesHMACActivas() {
+        h := hmac.New(sha256.New, []byte(clave))
+        h.Write([]byte(mensaje))
+        expectedFirma := hex.EncodeToString(h.Sum(nil))
+        if hmac.Equal([]byte(expectedFirma), []byte(firmaLimpia)) {
+            return true
+        }
+    }
+    return false
 }
 
 func handleCentinela(conn net.Conn) {
