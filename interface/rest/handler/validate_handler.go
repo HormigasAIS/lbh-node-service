@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"lbh-node-service/usecase"
+	"log"
 	"net/http"
 	"os"
 	"os/exec"
@@ -20,13 +21,35 @@ import (
 )
 
 const (
-	secretKey   = "hormigasais-soberano-2026"
 	validatorPy = "/data/data/com.termux/files/home/hormigasais-lab/lbh-image-validator/lbh_sello.py"
 	maxTTL      = 3600
 	minTTL      = 10
 	rateLimit   = 10
 	rateWindow  = 60
 )
+
+// secretKey se carga al iniciar desde LBH_SECRET_KEY o desde el archivo indicado en
+// LBH_SECRET_FILE (por defecto ~/.lbh/secret.key, permisos 600). Sin clave el proceso no arranca.
+var secretKey = cargarClaveSecreta()
+
+func cargarClaveSecreta() string {
+	if k := strings.TrimSpace(os.Getenv("LBH_SECRET_KEY")); k != "" {
+		return k
+	}
+	ruta := os.Getenv("LBH_SECRET_FILE")
+	if ruta == "" {
+		ruta = filepath.Join(os.Getenv("HOME"), ".lbh", "secret.key")
+	}
+	if info, err := os.Stat(ruta); err == nil && info.Mode().Perm()&077 != 0 {
+		log.Fatalf("clave insegura: %s debe tener permisos 600 (chmod 600 %s)", ruta, ruta)
+	}
+	data, err := os.ReadFile(ruta)
+	k := strings.TrimSpace(string(data))
+	if err != nil || len(k) < 16 {
+		log.Fatalf("clave secreta no configurada: defina LBH_SECRET_KEY o cree %s (minimo 16 caracteres, permisos 600)", ruta)
+	}
+	return k
+}
 
 var tiposValidos = map[string]bool{
 	"SENSOR":   true,

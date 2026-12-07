@@ -6,10 +6,11 @@ CLHQ / HormigasAIS 2026
 """
 
 import json, os, subprocess, time, urllib.request, hashlib, hmac, signal, sys
+from lbh_clave import cargar_clave
 
 ENDPOINT   = "http://localhost:8100/v1/lbh/validate"
 NODO       = "LBH-DDCD"
-SECRET_KEY = "hormigasais-soberano-2026"
+SECRET_KEY = cargar_clave()
 INTERVALO  = 30  # segundos entre lecturas
 LOG_FILE   = os.path.expanduser(
     "~/hormigasais-lab/lbh-node-service/sensor.log")
