@@ -1,6 +1,9 @@
 package main
 
 import (
+	"path/filepath"
+	"os"
+	"log"
     "bufio"
     "bytes"
     "crypto/hmac"
@@ -12,10 +15,31 @@ import (
     "strings"
 )
 
-const CLAVE_COLONIA = "HORMIGA_SECRET_KEY_2026" 
+func cargarClaveColonia() string {
+	if k := strings.TrimSpace(os.Getenv("LBH_SECRET_KEY")); k != "" {
+		return k
+	}
+	ruta := os.Getenv("LBH_SECRET_FILE")
+	if ruta == "" {
+		home, err := os.UserHomeDir()
+		if err != nil || home == "" {
+			log.Fatal("no se pudo determinar HOME para cargar la clave LBH")
+		}
+		ruta = filepath.Join(home, ".lbh", "secret.key")
+	}
+	data, err := os.ReadFile(ruta)
+	if err != nil {
+		log.Fatalf("no se pudo leer clave LBH desde %s: %v", ruta, err)
+	}
+	clave := strings.TrimSpace(string(data))
+	if clave == "" {
+		log.Fatalf("clave LBH vacia en %s", ruta)
+	}
+	return clave
+} 
 
 func validarFirma(mensaje, firmaHex string) bool {
-    h := hmac.New(sha256.New, []byte(CLAVE_COLONIA))
+    h := hmac.New(sha256.New, []byte(cargarClaveColonia()))
     h.Write([]byte(mensaje))
     expectedFirma := hex.EncodeToString(h.Sum(nil))
     return hmac.Equal([]byte(expectedFirma), []byte(strings.TrimPrefix(firmaHex, "SIG:")))
